@@ -4,6 +4,7 @@
   "description": "a tiny css framework/boilerplate",
   "main": "index.js",
   "scripts": {
+    "test": "node --test tests/*.test.cjs",
     "compile:sass": "node-sass sass/main.scss css/style.css -w"
   },
   "repository": "https://github.com/wiztemple/flamescss.git",

@@ -5,6 +5,7 @@ const accordions = document.querySelectorAll('.accordion');
 const toggle = () => {
   accordions.forEach(accordion => {
     const accordionHeader = accordion.querySelector('.accordion-header');
+    if (!accordionHeader) return;
     accordionHeader.addEventListener('click', () => {
       accordion.classList.toggle('active');
     }, false)
@@ -32,6 +33,7 @@ const toggleSelect = () => {
     const inputField = selectItem.querySelector('.input-field');
     const icon = selectItem.querySelector('.icon-right');
     const ul = selectItem.querySelector('.select-item');
+    if (!inputField || !icon || !ul) return;
     inputField.addEventListener('click', () => {
       ul.classList.toggle('active');
       icon.classList.toggle('active');
@@ -45,6 +47,7 @@ const alertInfo = Array.from(document.getElementsByClassName('alert-info'))[0];
 
 document.addEventListener('DOMContentLoaded', () => {
   const alert = document.getElementById('pos-absolute');
+  if (!alert) return;
   alert.style.display = 'block';
 
   setTimeout(() => {
@@ -61,6 +64,7 @@ const cancelButtons = document.querySelectorAll('.close-modal');
 buttons.forEach(button => {
   button.addEventListener('click', () => {
     const modal = [...modals].find(modal => modal.dataset.id === button.dataset.target)
+    if (!modal) return;
     modal.style.display = 'block';
   });
 });
@@ -76,7 +80,7 @@ cancelButtons.forEach(cancelButton => {
 document.addEventListener('click', e => {
   modals.forEach(modal => {
     if (modal.style.display === 'block') {
-      if (e.target.className === 'modal') {
+      if (e.target === modal) {
         modal.style.display = 'none';
       }
     }
